@@ -1,6 +1,6 @@
 # bushelapp.org
 
-The website for Bushel, a Mac menu bar app that shows your Claude token usage and plan limits. It is plain HTML and CSS, served by GitHub Pages at <https://bushelapp.org>.
+The website for Bushel, a Mac menu bar app that shows token usage and plan limits for AI coding agents. It is plain HTML and CSS, served by GitHub Pages at <https://bushelapp.org>.
 
 ## Change the site
 
