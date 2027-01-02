@@ -20,18 +20,18 @@
   <h1>Privacy Policy</h1>
   <p class="updated">Last updated January 2, 2027</p>
 
-  <p>Bushel does not collect or share any personal data. Everything it does happens on your Mac.</p>
+  <p>Bushel processes usage data on your Mac. It does not send that data off your device.</p>
 
   <h2>What Bushel reads</h2>
   <p>Bushel reads local AI coding agent session files in the folders you choose to share.
      It uses them to count tokens, sessions, and models. It does not save conversation text.</p>
   <p>Bushel reads limit percentages and reset times when a connected source reports them.
-     For Claude Code, these reports come from files written by the optional status line command.
-     For Codex, the reports appear in local session files.</p>
+     Codex reports limits in local session files.</p>
+  <p>The optional Claude Code status line command saves a copy of the full status line data on your Mac. When available, it also saves the organization name and identifier. Bushel reads those files for limits and account labels.</p>
 
   <h2>What Bushel stores</h2>
-  <p>Bushel saves daily token totals per model, activity counts, and session start and end times.
-     That history stays available after old session files are removed. Bushel also imports earlier daily totals from Claude Code's stats file when available.</p>
+  <p>Bushel saves daily token totals per model, activity counts, and session identifiers and times.
+     That history stays available after old session files are removed. Bushel can import earlier daily totals from Claude Code's stats file once.</p>
   <p>Bushel saves your settings and permission to read your chosen folders. It shares a summary of usage and reported limits with its widgets on your Mac. For Claude Code, this summary can include an account name and identifier with its limits.</p>
   <p>Saved data stays on your Mac until you delete it.</p>
 
@@ -41,7 +41,7 @@
      its settings and folder permissions, delete Bushel, then delete the <code>org.bushelapp.bushel</code> folder in
      <code>~/Library/Containers</code> and the folder ending in <code>org.bushelapp.bushel</code> in
      <code>~/Library/Group Containers</code>.</p>
-  <p>If you set up the optional Claude Code status line command, its reports are also in the <code>bushel</code> folder inside your Claude Code configuration folder. To remove those reports, remove or restore the status line setting in Claude Code, then delete that <code>bushel</code> folder.</p>
+  <p>If you set up the optional Claude Code status line command, its copies are also in the <code>bushel</code> folder inside your Claude Code configuration folder. To remove those reports, remove or restore the status line setting in Claude Code, then delete that <code>bushel</code> folder.</p>
 
   <h2>What Bushel sends</h2>
   <p>Nothing. Bushel has no accounts, analytics, tracking, or advertising, and it does not send your
