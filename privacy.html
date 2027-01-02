@@ -18,31 +18,30 @@
 
 <main class="page">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated October 20, 2026</p>
+  <p class="updated">Last updated January 2, 2027</p>
 
-  <p>Bushel does not collect or share any personal data. Everything it does happens on your Mac.</p>
+  <p>Bushel processes usage data on your Mac. It does not send that data off your device.</p>
 
   <h2>What Bushel reads</h2>
-  <p>Bushel reads the usage logs that AI coding tools such as Claude Code save on your Mac. It only reads
-     the folder you choose to share with it. From those logs it counts tokens, sessions, and models.
-     It does not read or keep the content of your conversations beyond what it needs to count usage.</p>
-  <p>If you set up plan limits, Claude Code's status line saves a small file in your <code>.claude</code> folder
-     with your 5-hour and weekly limit percentages and reset times. Bushel reads that file to show your limits.
-     Bushel does not write to your <code>.claude</code> folder; the status line command you add does.</p>
+  <p>Bushel reads local AI coding agent session files in the folders you choose to share.
+     It uses them to count tokens, sessions, and models. It does not save conversation text.</p>
+  <p>Bushel reads limit percentages and reset times when a connected source reports them.
+     Codex reports limits in local session files.</p>
+  <p>The optional Claude Code status line command saves a copy of the full status line data on your Mac. When available, it also saves the organization name and identifier. Bushel reads those files for limits and account labels.</p>
 
   <h2>What Bushel stores</h2>
-  <p>Bushel saves daily token totals per model, and when each session started and ended, so your history
-     survives when Claude Code deletes old transcripts. On first launch it also copies the daily totals from
-     Claude Code's own stats file, if one is present. It does not save the text of your conversations.</p>
-  <p>It also saves your settings and the permission to read the folder you chose. All of this stays on your
-     Mac, inside Bushel's own app storage, until you delete it.</p>
+  <p>Bushel saves daily token totals per model, activity counts, and session identifiers and times.
+     That history stays available after old session files are removed. Bushel can import earlier daily totals from Claude Code's stats file once.</p>
+  <p>Bushel saves your settings and permission to read your chosen folders. It shares a summary of usage and reported limits with its widgets on your Mac. For Claude Code, this summary can include an account name and identifier with its limits.</p>
+  <p>Saved data stays on your Mac until you delete it.</p>
 
   <h2>Deleting your data</h2>
-  <p>To delete Bushel's saved history, open Bushel's Settings and choose <strong>Delete Saved History</strong>.</p>
+  <p>To delete Bushel's saved history, open Bushel's Settings › General and choose <strong>Delete Saved History…</strong>. Bushel rebuilds usage from any session files still available in your connected folders.</p>
   <p>macOS keeps an app's data after the app itself is deleted. To remove everything Bushel stores, including
-     its settings and folder permission, delete Bushel, then delete the <code>org.bushelapp.bushel</code> folder in
+     its settings and folder permissions, delete Bushel, then delete the <code>org.bushelapp.bushel</code> folder in
      <code>~/Library/Containers</code> and the folder ending in <code>org.bushelapp.bushel</code> in
      <code>~/Library/Group Containers</code>.</p>
+  <p>If you set up the optional Claude Code status line command, its copies are also in the <code>bushel</code> folder inside your Claude Code configuration folder. To remove those reports, remove or restore the status line setting in Claude Code, then delete that <code>bushel</code> folder.</p>
 
   <h2>What Bushel sends</h2>
   <p>Nothing. Bushel has no accounts, analytics, tracking, or advertising, and it does not send your

@@ -22,34 +22,32 @@
   <p class="lead">Questions, bugs or ideas? Email <a href="mailto:stephen@bushelapp.org">stephen@bushelapp.org</a>. I read everything.</p>
 
   <h2 id="sources">Sources</h2>
-  <p>Bushel counts tokens from three places. It only reads them and never changes anything.</p>
+  <p>Bushel counts tokens from local AI coding sessions in the folders you connect. It opens those folders with read-only access.</p>
   <ul>
-    <li><strong>Claude Code:</strong> your <code>.claude</code> folder.</li>
+    <li><strong>Claude Code:</strong> your <code>~/.claude</code> folder.</li>
     <li><strong>Claude in Xcode:</strong> Xcode's <code>ClaudeAgentConfig</code> folder.</li>
-    <li><strong>Claude app:</strong> your Cowork sessions. Chats in the Claude app aren't saved on your Mac, so Bushel can't count them.</li>
+    <li><strong>Claude app:</strong> the <code>local-agent-mode-sessions</code> folder for Cowork sessions.</li>
+    <li><strong>OpenAI Codex:</strong> <code>~/.codex</code> or your custom Codex home. You can also select its <code>sessions</code> or <code>archived_sessions</code> folder directly.</li>
   </ul>
-  <p>When Bushel opens for the first time, click <strong>Allow Access</strong>. The folder picker opens at your <code>.claude</code> folder, so you just click Allow. To add the others, click <strong>Connect</strong> next to each one in the welcome window or in Settings › Sources. Use <strong>Change…</strong> if a folder is somewhere else.</p>
-  <p>macOS asks once per folder. If you use Claude Code in more than one place, each response is still counted once.</p>
+  <p>Click <strong>Connect</strong> next to each source you use in the welcome window or in Settings › Sources. Choose its folder and grant access. Use <strong>Change…</strong> to select a different folder.</p>
+  <p>macOS asks once per folder. In the popover, choose <strong>All agents</strong>, <strong>Claude</strong>, or <strong>Codex</strong>. The menu bar shows the combined token count for today.</p>
 
   <h2 id="plan-limits">Plan limits</h2>
-  <p>Claude Code shares your 5-hour and weekly limits only with its status line. So Bushel needs one setting there, which saves a copy of the limits in your <code>.claude</code> folder.</p>
+  <p>Bushel shows the limits and reset times your agents report. The setup depends on the source.</p>
+  <h3>Claude Code</h3>
   <ol>
-    <li>Open Bushel's Settings and go to Sources › Limit sources.</li>
-    <li>Click <strong>Copy Setting</strong>, then <strong>Open settings.json</strong>.</li>
-    <li>Paste the setting into the file and save it.</li>
+    <li>Connect your <code>~/.claude</code> folder.</li>
+    <li>In Settings › Sources, find <strong>Limit sources</strong> and click <strong>Copy Command</strong>.</li>
+    <li>Paste the command into Terminal and run it. It replaces your existing Claude Code status line setting, if you have one.</li>
   </ol>
-  <ul>
-    <li>Limits only show on Pro and Max plans.</li>
-    <li>They show up after the first response in a Claude Code session.</li>
-    <li>For now, only the Claude Code CLI, in a terminal, reports them. Claude Code in the Claude app has no status line, so it can't. Your Claude app usage still counts toward the same limits.</li>
-    <li>The setting replaces any status line you already have.</li>
-    <li>If another tool manages your status line, it may replace the setting. Add it again if your limits stop updating.</li>
-  </ul>
+  <p>Send a prompt in Claude Code in Terminal. If your plan reports limits, Bushel shows them after Claude Code responds.</p>
+  <h3>OpenAI Codex</h3>
+  <p>Connect your Codex folder and run a local Codex session while signed in with your ChatGPT account. When the session includes a limit report, Bushel shows it in the <strong>Codex</strong> and <strong>All agents</strong> views.</p>
 
   <h2>Widgets</h2>
   <p>Control-click the desktop, choose <strong>Edit Widgets</strong>, and search for Bushel. Pick small, medium or large.</p>
-  <p>To choose what a widget shows, Control-click it and choose <strong>Edit "Bushel"</strong>. You can show plan limits or your top models, and pick 7 days, 30 days or all time.</p>
-  <p>Widgets set to plan limits show your top models until Bushel has limits to show. See <a href="#plan-limits">Plan limits</a> to set them up.</p>
+  <p>To choose what a widget shows, Control-click it and choose <strong>Edit "Bushel"</strong>. Choose an <strong>Agent</strong>, then select <strong>Usage limits</strong> or <strong>Token usage</strong> under <strong>Show</strong>. You can pick 7 days, 30 days or all time for the chart.</p>
+  <p>Widgets set to <strong>Usage limits</strong> show token usage until a limit report is available. In an <strong>All agents</strong> widget, use <strong>Account</strong> to choose whose limits to show. See <a href="#plan-limits">Plan limits</a> to set them up.</p>
   <p>If a widget says <strong>Open Bushel</strong>, Bushel isn't running. Widgets show the numbers Bushel last saved, so open the app and they'll update.</p>
 
   <h2 id="accessibility">Accessibility</h2>
@@ -68,16 +66,16 @@
   <p>Mac App Store apps can't read your files unless you let them. Bushel asks once per folder, only reads it, and remembers your choice.</p>
 
   <h3>Why are my numbers bigger than I expected?</h3>
-  <p>Bushel counts cache tokens too, the same way Claude Code's old stats screen did. Cache reads are usually most of the total. The Models view breaks out input, output and cache for each model.</p>
+  <p>Bushel includes cached tokens in its usage totals. The Models view breaks out input, output and cache for each model.</p>
 
-  <h3>Does Bushel count my chats in the Claude app?</h3>
-  <p>No. Chats aren't saved on your Mac, so there's nothing to count. Cowork sessions are saved, so those are counted once you connect the Claude app.</p>
+  <h3>Which sessions count?</h3>
+  <p>Bushel counts local coding sessions and Cowork activity from connected sources. It skips regular Claude and ChatGPT chats.</p>
 
   <h3>My older history is gone. Can I get it back?</h3>
-  <p>Claude Code deletes old session files after a while. Bushel counts every session file still on your Mac and keeps the daily totals, so nothing it has counted is lost. If Claude Code's old stats file is still there, Bushel imports the days before that too.</p>
+  <p>Bushel keeps the daily totals it has counted after session files are removed. It can also import earlier days from Claude Code's stats file once.</p>
 
   <h3>How do I delete Bushel's data?</h3>
-  <p>In Settings, choose <strong>Delete Saved History</strong>. To remove everything, see the <a href="privacy.html">privacy policy</a>.</p>
+  <p>In Settings › General, choose <strong>Delete Saved History…</strong>. Bushel rebuilds usage from files still available in your connected folders. To remove everything, see the <a href="privacy.html">privacy policy</a>.</p>
 
   <h2>Still stuck?</h2>
   <p>Email <a href="mailto:stephen@bushelapp.org">stephen@bushelapp.org</a> with your macOS version and what you're seeing. A screenshot helps.</p>
